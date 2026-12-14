@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>90-Day Digital Marketing & E-Commerce Growth Plan — Castrol Indonesia</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --castrol-green: #007A33;
+      --castrol-green-bright: #00A846;
+      --castrol-green-glow: #4ADE80;
+      --castrol-red: #DA291C;
+      --castrol-red-soft: rgba(218, 41, 28, 0.12);
+      --castrol-green-soft: rgba(0, 122, 51, 0.12);
+      --carbon-bg: #0D1114;
+      --carbon-card: #141B20;
+      --carbon-border: #233039;
+      --light-bg: #F8FAFC;
+      --light-card: #FFFFFF;
+      --light-border: #E2E8F0;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-500: #64748B;
+      --slate-400: #94A3B8;
+      --slate-300: #CBD5E1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #162320 0%, #070A0B 100%);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #F8FAFC;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Full-Viewport Centered Container */
+    #viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 52px;
+    }
+
+    /* Fixed 16:9 Virtual Slide Stage (EXACTLY 1280x720) */
+    .slide-stage {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      transform-origin: center center;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      background: var(--carbon-bg);
+      flex-shrink: 0;
+    }
+
+    /* Individual Slide */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      padding: 34px 46px 52px 46px;
+      box-sizing: border-box;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(26px);
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+      z-index: 2;
+    }
+
+    .slide.exit-left {
+      opacity: 0;
+      transform: translateX(-26px);
+      z-index: 1;
+    }
+
+    /* Themes */
+    .slide-dark {
+      background: linear-gradient(135deg, #0D1114 0%, #11191E 65%, #0C1311 100%);
+      color: #F8FAFC;
+    }
+
+    .slide-light {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      color: var(--slate-900);
+    }
+
+    /* Top 4px Castrol Accent Bar (75% Green, 25% Red) */
+    .top-accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--castrol-green) 0%, var(--castrol-green) 75%, var(--castrol-red) 75%, var(--castrol-red) 100%);
+      z-index: 20;
+    }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .slide-light .slide-header {
+      border-bottom: 1px solid var(--light-border);
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--castrol-green-glow);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+
+    .slide-light .eyebrow {
+      color: var(--castrol-green);
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--castrol-red);
+      display: inline-block;
+    }
+
+    .slide-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .header-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 168, 70, 0.14);
+      color: var(--castrol-green-glow);
+      border: 1px solid rgba(0, 168, 70, 0.35);
+      white-space: nowrap;
+    }
+
+    .slide-light .header-pill {
+      background: var(--castrol-green-soft);
+      color: var(--castrol-green);
+      border: 1px solid rgba(0, 122, 51, 0.25);
+    }
+
+    /* Slide Body */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Anchored Slide Footer */
+    .slide-footer {
+      position: absolute;
+      bottom: 16px;
+      left: 46px;
+      right: 46px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      pointer-events: none;
+    }
+
+    .slide-dark .slide-footer { color: rgba(148, 163, 184, 0.65); }
+    .slide-light .slide-footer { color: rgba(100, 116, 139, 0.75); }
+
+    /* Strict Anti-Clipping Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    /* Cards with overflow: hidden */
+    .card-dark {
+      background: var(--carbon-card);
+      border: 1px solid var(--carbon-border);
+      border-radius: 12px;
+      padding: 15px 17px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .card-light {
+      background: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: 12px;
+      padding: 15px 17px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    /* Tables */
+    .exec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .exec-table th {
+      text-align: left;
+      padding: 8px 11px;
+      background: var(--slate-800);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .exec-table td {
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--light-border);
+      color: var(--slate-900);
+      vertical-align: middle;
+    }
+
+    .exec-table tr:nth-child(even) td { background: #F8FAFC; }
+
+    .exec-table-dark th {
+      background: #1B252C;
+      color: var(--castrol-green-glow);
+      border-bottom: 1px solid var(--carbon-border);
+    }
+
+    .exec-table-dark td {
+      color: #E2E8F0;
+      border-bottom: 1px solid var(--carbon-border);
+      background: transparent !important;
+    }
+
+    /* Interactive Checklist (Slide 14) */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: #FFFFFF;
+      border: 1px solid var(--light-border);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .check-row:hover {
+      border-color: var(--castrol-green);
+      background: #F4FBF7;
+    }
+
+    .check-row.checked {
+      background: #F0FDF4;
+      border-color: var(--castrol-green);
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 2px solid #94A3B8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: transparent;
+      font-size: 10px;
+      transition: all 0.16s ease;
+    }
+
+    .check-row.checked .check-box {
+      background: var(--castrol-green);
+      border-color: var(--castrol-green);
+      color: #FFFFFF;
+    }
+
+    .check-row.checked .check-text {
+      color: var(--slate-500);
+      text-decoration: line-through;
+    }
+
+    /* Bottom Navigation Dock */
+    #nav-dock {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(13, 17, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 16px;
+      border-radius: 999px;
+      z-index: 100;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: transparent;
+      color: #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--castrol-green);
+      border-color: var(--castrol-green);
+      color: #FFFFFF;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    #nav-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #F8FAFC;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    /* Interactive Progress Bar */
+    #progress-track {
+      width: 180px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #progress-fill {
+      height: 100%;
+      width: 7.14%;
+      background: linear-gradient(90deg, var(--castrol-green-bright), var(--castrol-red));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Overview Grid Modal */
+    #overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 10, 11, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      padding: 32px 44px;
+      overflow-y: auto;
+    }
+
+    #overview-modal.open {
+      display: flex;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .overview-card {
+      background: var(--carbon-card);
+      border: 1px solid var(--carbon-border);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .overview-card:hover, .overview-card.active-card {
+      border-color: var(--castrol-green-bright);
+      background: #182522;
+      transform: translateY(-2px);
+    }
+
+    .phase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="viewport">
+    <div class="slide-stage" id="stage">
+      <div class="top-accent-bar"></div>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 1 (DARK): COVER & POSITIONING                                 -->
+      <!-- =================================================================== -->
+      <section class="slide slide-dark active" data-title="Cover & Positioning">
+        <div style="position:absolute;right:-90px;top:-90px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle, rgba(0,122,51,0.24) 0%, rgba(0,122,51,0) 70%);pointer-events:none;"></div>
+        <div style="position:absolute;right:150px;bottom:-130px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle, rgba(218,41,28,0.18) 0%, rgba(218,41,28,0) 70%);pointer-events:none;"></div>
+
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;max-width:980px;position:relative;z-index:2;">
+          <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);padding:7px 15px;border-radius:999px;width:fit-content;margin-bottom:22px;">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--castrol-green-glow);box-shadow:0 0 10px var(--castrol-green-glow);"></span>
+            <span class="font-mono" style="font-size:11px;font-weight:600;color:#E2E8F0;letter-spacing:0.08em;text-transform:uppercase;">
+              Digital Marketing Expert &amp; E-Commerce Leader &middot; Executive Pitch Deck
+            </span>
+          </div>
+
+          <h1 style="font-size:48px;font-weight:800;line-height:1.1;letter-spacing:-0.03em;color:#FFFFFF;margin-bottom:16px;">
+            90-Day Digital Marketing &amp; E-Commerce Growth Plan:<br/>
+            <span style="color:var(--castrol-green-glow);">Castrol Indonesia</span>
+          </h1>
+
+          <p style="font-size:19px;line-height:1.5;color:#CBD5E1;max-width:820px;margin-bottom:34px;">
+            Mendorong pertumbuhan berkelanjutan melalui <strong>Trust Architecture</strong>, <strong>Marketplace Excellence</strong>, <strong>Content Commerce</strong>, &amp; Ekosistem <strong>O2O</strong>.
+          </p>
+
+          <!-- 3 Highlight Metrics -->
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:34px;">
+            <div class="card-dark" style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-color:rgba(148,163,184,0.35);">
+              <i class="fa-solid fa-wallet" style="font-size:20px;color:#38BDF8;"></i>
+              <div>
+                <div class="font-mono" style="font-size:18px;font-weight:700;color:#FFFFFF;">Rp 1,5 Miliar</div>
+                <div style="font-size:11.5px;color:var(--slate-400);">Simulasi Budget 90 Hari</div>
+              </div>
+            </div>
+
+            <div class="card-dark" style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-color:rgba(0,168,70,0.45);">
+              <i class="fa-solid fa-chart-line" style="font-size:20px;color:var(--castrol-green-glow);"></i>
+              <div>
+                <div class="font-mono" style="font-size:18px;font-weight:700;color:#FFFFFF;">Rp 8,5 Miliar</div>
+                <div style="font-size:11.5px;color:var(--slate-400);">Target Proyeksi GMV</div>
+              </div>
+            </div>
+
+            <div class="card-dark" style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-color:rgba(218,41,28,0.45);">
+              <i class="fa-solid fa-bolt" style="font-size:20px;color:#F87171;"></i>
+              <div>
+                <div class="font-mono" style="font-size:18px;font-weight:700;color:#FFFFFF;">5,67x ROAS</div>
+                <div style="font-size:11.5px;color:var(--slate-400);">Target Blended ROAS</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="font-mono" style="font-size:11px;color:var(--slate-400);display:flex;align-items:center;gap:14px;">
+            <span><i class="fa-regular fa-keyboard" style="color:var(--castrol-green-glow);margin-right:6px;"></i>Gunakan &larr; / &rarr; untuk navigasi</span>
+            <span>&middot;</span>
+            <span>14 Slides &middot; Marketplace &amp; Full-Funnel Architecture</span>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>CASTROL INDONESIA — 90-DAY DIGITAL &amp; E-COMMERCE PLAN</span>
+          <span>SLIDE 01 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 2 (LIGHT): EXECUTIVE SUMMARY & RISET POSISI ONLINE            -->
+      <!-- =================================================================== -->
+      <section class="slide slide-light" data-title="Executive Summary & Riset Online">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>01 &middot; Executive Summary</div>
+            <h2 class="slide-title">Riset Posisi Online &amp; 3 Masalah Struktural Pelumas Indonesia</h2>
+          </div>
+          <div class="header-pill">Problem &rarr; Solution &rarr; Impact</div>
+        </div>
+
+        <div class="slide-body" style="justify-content:space-between;gap:14px;">
+          <div class="grid-3" style="flex:1;">
+            <!-- Problem 1 -->
+            <div class="card-light" style="border-top:4px solid var(--castrol-red);display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="font-mono" style="font-size:10.5px;font-weight:700;color:var(--castrol-red);background:var(--castrol-red-soft);padding:3px 9px;border-radius:6px;">MASALAH 01</span>
+                  <i class="fa-solid fa-shield-virus" style="font-size:18px;color:var(--castrol-red);"></i>
+                </div>
+                <h3 style="font-size:17px;font-weight:800;margin-bottom:8px;">Isu Kepercayaan &amp; Oli Palsu</h3>
+                <p style="font-size:13px;line-height:1.5;color:var(--slate-700);">
+                  Maraknya produk tiruan dan <em>unauthorized seller</em> yang membanting harga membuat konsumen ragu bertransaksi oli secara online.
+                </p>
+              </div>
+              <div style="margin-top:12px;padding:10px 12px;background:#FEF2F2;border-radius:8px;border:1px solid #FECACA;">
+                <div class="font-mono" style="font-size:10px;font-weight:700;color:var(--castrol-red);">PILAR SOLUSI &amp; DAMPAK</div>
+                <div style="font-size:12px;font-weight:600;color:var(--slate-900);margin-top:2px;">Dominasi <strong>Castrol Protect</strong> di thumbnail &amp; iklan &rarr; Conversion Rate Official Store naik +20%.</div>
+              </div>
+            </div>
+
+            <!-- Problem 2 -->
+            <div class="card-light" style="border-top:4px solid #D97706;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="font-mono" style="font-size:10.5px;font-weight:700;color:#B45309;background:#FEF3C7;padding:3px 9px;border-radius:6px;">MASALAH 02</span>
+                  <i class="fa-solid fa-wrench" style="font-size:18px;color:#D97706;"></i>
+                </div>
+                <h3 style="font-size:17px;font-weight:800;margin-bottom:8px;">Friksi Pemasangan (O2O Gap)</h3>
+                <p style="font-size:13px;line-height:1.5;color:var(--slate-700);">
+                  Konsumen tertarik promo online namun enggan <em>checkout</em> karena tidak bisa mengganti oli sendiri dan bingung mencari bengkel.
+                </p>
+              </div>
+              <div style="margin-top:12px;padding:10px 12px;background:#FFFBEB;border-radius:8px;border:1px solid #FDE68A;">
+                <div class="font-mono" style="font-size:10px;font-weight:700;color:#B45309;">PILAR SOLUSI &amp; DAMPAK</div>
+                <div style="font-size:12px;font-weight:600;color:var(--slate-900);margin-top:2px;"><strong>E-Voucher Oli + Jasa</strong> di CAS/Bike Point &rarr; Hilangkan friksi &amp; dorong trafik ke bengkel rekanan.</div>
+              </div>
+            </div>
+
+            <!-- Problem 3 -->
+            <div class="card-light" style="border-top:4px solid var(--castrol-green);display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="font-mono" style="font-size:10.5px;font-weight:700;color:var(--castrol-green);background:var(--castrol-green-soft);padding:3px 9px;border-radius:6px;">MASALAH 03</span>
+                  <i class="fa-solid fa-rotate" style="font-size:18px;color:var(--castrol-green);"></i>
+                </div>
+                <h3 style="font-size:17px;font-weight:800;margin-bottom:8px;">Perang Harga &amp; Retensi Rendah</h3>
+                <p style="font-size:13px;line-height:1.5;color:var(--slate-700);">
+                  Ketergantungan pada diskon tanggal kembar menggerus margin, sementara siklus ganti oli (2–6 bulan) belum dimanfaatkan lewat CRM.
+                </p>
+              </div>
+              <div style="margin-top:12px;padding:10px 12px;background:#F0FDF4;border-radius:8px;border:1px solid #BBF7D0;">
+                <div class="font-mono" style="font-size:10px;font-weight:700;color:var(--castrol-green);">PILAR SOLUSI &amp; DAMPAK</div>
+                <div style="font-size:12px;font-weight:600;color:var(--slate-900);margin-top:2px;"><strong>Smart Bundling</strong> (AOV +20%) &amp; <strong>CRM Auto-Reminder</strong> &rarr; Repeat order naik dengan CAC mendekati nol.</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:var(--slate-900);color:#FFFFFF;padding:12px 18px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:12.5px;font-weight:700;"><i class="fa-solid fa-bullseye" style="color:var(--castrol-green-glow);margin-right:8px;"></i>Prinsip Eksekusi:</span>
+            <span style="font-size:12.5px;color:var(--slate-300);">Castrol menang bukan lewat banting harga, melainkan lewat <strong style="color:#FFFFFF;">Otoritas Brand, Optimasi Marketplace Presisi, &amp; Ekosistem O2O</strong>.</span>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>CASTROL INDONESIA — 90-DAY DIGITAL &amp; E-COMMERCE PLAN</span>
+          <span>SLIDE 02 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 3 (DARK): PETA JALAN STRATEGIS 30-60-90 HARI                  -->
+      <!-- =================================================================== -->
+      <section class="slide slide-dark" data-title="Peta Jalan 30-60-90 Hari">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>02 &middot; Master Roadmap</div>
+            <h2 class="slide-title">Peta Jalan Strategis 30–60–90 Hari</h2>
+          </div>
+          <div class="header-pill">Total Spend Rp 1,5M &rarr; GMV Rp 8,5M</div>
+        </div>
+
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid-3" style="flex:1;align-items:stretch;">
+            <!-- Fase 1 -->
+            <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
+              <div class="phase-header" style="background:linear-gradient(90deg, #1E293B, #2A384D);border:1px solid #3B4C63;color:#FFFFFF;">
+                <span style="color:#94A3B8;">FASE 01</span>
+                <span>HARI 1 – 30</span>
+              </div>
+              <div class="card-dark" style="flex:1;display:flex;flex-direction:column;border-top:3px solid #64748B;">
+                <div class="font-mono" style="font-size:10px;color:#94A3B8;font-weight:700;margin-bottom:4px;">STABILIZE &amp; OPTIMIZE</div>
+                <h3 style="font-size:17px;font-weight:800;margin-bottom:12px;">Audit, Hygiene &amp; Quick Wins</h3>
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:#CBD5E1;line-height:1.45;">
+                  <li><i class="fa-solid fa-check" style="color:var(--castrol-green-glow);margin-right:7px;"></i>Audit 12 bulan GMV, ROAS, &amp; margin SKU (2W &amp; 4W).</li>
+                  <li><i class="fa-solid fa-check" style="color:var(--castrol-green-glow);margin-right:7px;"></i>Rombak 50+ PDP dengan SEO Tipe Kendaraan &amp; Badge.</li>
+                  <li><i class="fa-solid fa-check" style="color:var(--castrol-green-glow);margin-right:7px;"></i>Restrukturisasi Shopee Ads, TopAds &amp; Smart Bundling.</li>
+                  <li><i class="fa-solid fa-check" style="color:var(--castrol-green-glow);margin-right:7px;"></i>Setup UTM Taxonomy &amp; Looker Studio Dashboard.</li>
+                </ul>
+                <div style="margin-top:auto;padding:9px 11px;background:rgba(255,255,255,0.04);border-radius:8px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;">
+                  <span style="color:#94A3B8;">Budget: Rp 400 Jt</span>
+                  <span style="color:var(--castrol-green-glow);font-weight:700;">Target: Rp 1,8 M</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fase 2 -->
+            <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
+              <div class="phase-header" style="background:linear-gradient(90deg, #005C26, #007A33);border:1px solid #00A846;color:#FFFFFF;">
+                <span style="color:#BBF7D0;">FASE 02</span>
+                <span>HARI 31 – 60</span>
+              </div>
+              <div class="card-dark" style="flex:1;display:flex;flex-direction:column;border-top:3px solid var(--castrol-green-bright);">
+                <div class="font-mono" style="font-size:10px;color:var(--castrol-green-glow);font-weight:700;margin-bottom:4px;">ACCELERATE &amp; CONTENT COMMERCE</div>
+                <h3 style="font-size:17px;font-weight:800;margin-bottom:12px;">Live, Affiliate &amp; Trust Engine</h3>
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:#CBD5E1;line-height:1.45;">
+                  <li><i class="fa-solid fa-check" style="color:var(--castrol-green-glow);margin-right:7px;"></i>Skalasi Live <strong>"Tanya Montir Castrol"</strong> 5 jam/hari.</li>
+                  <li><i class="fa-solid fa-check" style="color:var(--castrol-green-glow);margin-right:7px;"></i>Aktivasi LIVE GMV Max &amp; Shopee Live Ads berbasis GPM.</li>
+                  <li><i class="fa-solid fa-check" style="color:var(--castrol-green-glow);margin-right:7px;"></i>Rekrutmen 50+ micro/mid KOL otomotif &amp; mekanik.</li>
+                  <li><i class="fa-solid fa-check" style="color:var(--castrol-green-glow);margin-right:7px;"></i>Kampanye anti-oli palsu Castrol Protect &rarr; Meta CPAS.</li>
+                </ul>
+                <div style="margin-top:auto;padding:9px 11px;background:rgba(0,122,51,0.16);border-radius:8px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;">
+                  <span style="color:#BBF7D0;">Budget: Rp 500 Jt</span>
+                  <span style="color:var(--castrol-green-glow);font-weight:700;">Target: Rp 2,8 M</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fase 3 -->
+            <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
+              <div class="phase-header" style="background:linear-gradient(90deg, #991B1B, #DA291C);border:1px solid #F87171;color:#FFFFFF;">
+                <span style="color:#FECACA;">FASE 03</span>
+                <span>HARI 61 – 90</span>
+              </div>
+              <div class="card-dark" style="flex:1;display:flex;flex-direction:column;border-top:3px solid var(--castrol-red);">
+                <div class="font-mono" style="font-size:10px;color:#F87171;font-weight:700;margin-bottom:4px;">O2O &amp; RETENTION SCALE</div>
+                <h3 style="font-size:17px;font-weight:800;margin-bottom:12px;">O2O Pilot, CRM &amp; Scaling</h3>
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:#CBD5E1;line-height:1.45;">
+                  <li><i class="fa-solid fa-check" style="color:#F87171;margin-right:7px;"></i>Pilot E-Voucher O2O di Jabodetabek, Bandung, Surabaya.</li>
+                  <li><i class="fa-solid fa-check" style="color:#F87171;margin-right:7px;"></i>Otomasi WA API &amp; Broadcast (Hari ke-60 2W &amp; 150 4W).</li>
+                  <li><i class="fa-solid fa-check" style="color:#F87171;margin-right:7px;"></i>Integrasi value-add Free Towing (Castrol Care Siaga).</li>
+                  <li><i class="fa-solid fa-check" style="color:#F87171;margin-right:7px;"></i>Scaling Q2–Q4: Mudik/Ramadan &amp; lini Hybrid/EV.</li>
+                </ul>
+                <div style="margin-top:auto;padding:9px 11px;background:rgba(218,41,28,0.16);border-radius:8px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;">
+                  <span style="color:#FECACA;">Budget: Rp 600 Jt</span>
+                  <span style="color:#FCA5A5;font-weight:700;">Target: Rp 3,9 M</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>CASTROL INDONESIA — 90-DAY DIGITAL &amp; E-COMMERCE PLAN</span>
+          <span>SLIDE 03 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 4 (LIGHT): BULAN 1 — AUDIT, TECHNICAL HYGIENE & SKU TIERING   -->
+      <!-- =================================================================== -->
+      <section class="slide slide-light" data-title="Bulan 1: Audit, Hygiene & SKU Tiering">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>03 &middot; Bulan 1 Foundation</div>
+            <h2 class="slide-title">Audit, Technical Hygiene &amp; Matriks SKU Tiering</h2>
+          </div>
+          <div class="header-pill">Margin &amp; Channel Hygiene</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2" style="flex:1;align-items:stretch;">
+            <!-- Left: Matriks SKU Tiering -->
+            <div class="card-light" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="font-mono" style="font-size:11px;font-weight:700;color:var(--castrol-green);margin-bottom:10px;">
+                  <i class="fa-solid fa-layer-group" style="margin-right:6px;"></i>MATRIKS SKU TIERING (2W &amp; 4W)
+                </div>
+                <table class="exec-table">
+                  <thead>
+                    <tr>
+                      <th>Tier SKU</th>
+                      <th>Produk Utama</th>
+                      <th>Strategi Iklan &amp; Margin</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong style="color:#0369A1;">Traffic Driver</strong></td>
+                      <td>ACTIV Matic 0.8L / 4T</td>
+                      <td>Volume tinggi; kunci akuisisi pembeli baru dengan CPC efisien.</td>
+                    </tr>
+                    <tr>
+                      <td><strong style="color:var(--castrol-green);">Profit Driver</strong></td>
+                      <td>POWER1 Ultimate, EDGE, MAGNATEC HYSPEC</td>
+                      <td>Margin tinggi; prioritas utama GMV Max, CPAS, &amp; Live Pin.</td>
+                    </tr>
+                    <tr>
+                      <td><strong style="color:var(--castrol-red);">AOV Booster</strong></td>
+                      <td>Bundling Oli + Gardan / Oli 4L + Filter</td>
+                      <td>Naikkan nilai keranjang (+20%) &amp; hindari perang harga satuan.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div style="margin-top:12px;padding:10px 12px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;font-size:12px;color:var(--slate-800);">
+                <strong>Target Bulan 1:</strong> Hentikan <em>wasted ad spend</em> pada SKU bermargin tipis dan alihkan 70% budget ke <em>Profit Driver</em> &amp; <em>Bundling</em>.
+              </div>
+            </div>
+
+            <!-- Right: Pricing Hygiene & Data Foundation -->
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="card-light" style="flex:1;border-left:4px solid var(--castrol-red);">
+                <div class="font-mono" style="font-size:11px;font-weight:700;color:var(--castrol-red);margin-bottom:6px;">
+                  <i class="fa-solid fa-scale-balanced" style="margin-right:6px;"></i>PRICING HYGIENE: OFFICIAL STORE VS UNAUTHORIZED
+                </div>
+                <p style="font-size:12.5px;color:var(--slate-700);line-height:1.5;margin-bottom:10px;">
+                  Audit selisih harga antara Official Store, distributor resmi, dan <em>unauthorized seller</em>. Alih-alih banting harga satuan, Official Store menang lewat:
+                </p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <span style="font-size:11.5px;font-weight:600;background:#FEF2F2;color:var(--castrol-red);padding:4px 10px;border-radius:6px;">Exclusive Bundling</span>
+                  <span style="font-size:11.5px;font-weight:600;background:#FEF2F2;color:var(--castrol-red);padding:4px 10px;border-radius:6px;">Free Towing 4W</span>
+                  <span style="font-size:11.5px;font-weight:600;background:#FEF2F2;color:var(--castrol-red);padding:4px 10px;border-radius:6px;">Jaminan 100% Asli</span>
+                </div>
+              </div>
+
+              <div class="card-light" style="flex:1;background:var(--slate-900);color:#FFFFFF;border:none;">
+                <div class="font-mono" style="font-size:11px;font-weight:700;color:var(--castrol-green-glow);margin-bottom:6px;">
+                  <i class="fa-solid fa-database" style="margin-right:6px;"></i>FONDASI DATA &amp; INVENTORY SYNC
+                </div>
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--slate-300);line-height:1.45;">
+                  <li><i class="fa-solid fa-check" style="color:var(--castrol-green-glow);margin-right:7px;"></i>Kalibrasi <em>baseline</em> CTR, PDP CR, AOV, &amp; ACOS 12 bulan terakhir.</li>
+                  <li><i class="fa-solid fa-check" style="color:var(--castrol-green-glow);margin-right:7px;"></i>Sinkronisasi <em>buffer stock</em> Hero SKU bersama Supply Chain (anti-OOS).</li>
+                  <li><i class="fa-solid fa-check" style="color:var(--castrol-green-glow);margin-right:7px;"></i>Audit SLA Enabler/Agensi untuk efisiensi operasional harian.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>CASTROL INDONESIA — 90-DAY DIGITAL &amp; E-COMMERCE PLAN</span>
+          <span>SLIDE 04 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 5 (DARK) [BARU]: OPTIMASI IKLAN MARKETPLACE (PAID ADS)        -->
+      <!-- =================================================================== -->
+      <section class="slide slide-dark" data-title="Optimasi Iklan Marketplace (Paid Ads)">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>04 &middot; Marketplace Paid Ads Architecture</div>
+            <h2 class="slide-title">Optimasi Iklan Marketplace: Breakdown Teknis Per Platform</h2>
+          </div>
+          <div class="header-pill">ROAS Guardrail &amp; ACOS Control</div>
+        </div>
+
+        <div class="slide-body" style="justify-content:space-between;gap:14px;">
+          <!-- 4 Platform Breakdown Cards -->
+          <div class="grid-4" style="flex:1;">
+            <!-- Shopee Ads -->
+            <div class="card-dark" style="border-top:3px solid #F97316;display:flex;flex-direction:column;">
+              <div class="font-mono" style="font-size:10.5px;color:#FB923C;font-weight:700;margin-bottom:6px;">SHOPEE ADS</div>
+              <h3 style="font-size:15.5px;font-weight:800;margin-bottom:8px;">3-Tier Campaign Split</h3>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;font-size:12px;color:#CBD5E1;line-height:1.4;">
+                <li>&bull; <strong>Brand Defense:</strong> Exact Match <em>"Castrol"</em> (proteksi dari kompetitor).</li>
+                <li>&bull; <strong>Vehicle Intent:</strong> Broad/Exact <em>"Oli NMAX"</em>, <em>"Oli Avanza"</em>.</li>
+                <li>&bull; <strong>GMV Max Auto:</strong> Scaling otomatis pada Hero SKU.</li>
+              </ul>
+            </div>
+
+            <!-- Tokopedia TopAds -->
+            <div class="card-dark" style="border-top:3px solid var(--castrol-green-bright);display:flex;flex-direction:column;">
+              <div class="font-mono" style="font-size:10.5px;color:var(--castrol-green-glow);font-weight:700;margin-bottom:6px;">TOKOPEDIA TOPADS</div>
+              <h3 style="font-size:15.5px;font-weight:800;margin-bottom:8px;">Search &amp; Competitor Steal</h3>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;font-size:12px;color:#CBD5E1;line-height:1.4;">
+                <li>&bull; <strong>Kata Kunci Spesifik:</strong> Fokus SAE &amp; tipe mobil/motor (4W kuat).</li>
+                <li>&bull; <strong>Iklan Produk Serupa:</strong> Muncul di halaman produk kompetitor untuk mencuri trafik siap beli.</li>
+              </ul>
+            </div>
+
+            <!-- TikTok Shop -->
+            <div class="card-dark" style="border-top:3px solid #EC4899;display:flex;flex-direction:column;">
+              <div class="font-mono" style="font-size:10.5px;color:#F472B6;font-weight:700;margin-bottom:6px;">TIKTOK SHOP</div>
+              <h3 style="font-size:15.5px;font-weight:800;margin-bottom:8px;">Dynamic ROI GMV Max</h3>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;font-size:12px;color:#CBD5E1;line-height:1.4;">
+                <li>&bull; <strong>Product GMV Max:</strong> Optimasi katalog &amp; video pendek kreator.</li>
+                <li>&bull; <strong>LIVE GMV Max:</strong> Target ROI dinamis untuk mendorong trafik saat sesi Live berlangsung.</li>
+              </ul>
+            </div>
+
+            <!-- Lazada & Meta CPAS -->
+            <div class="card-dark" style="border-top:3px solid #38BDF8;display:flex;flex-direction:column;">
+              <div class="font-mono" style="font-size:10.5px;color:#38BDF8;font-weight:700;margin-bottom:6px;">LAZADA &amp; META CPAS</div>
+              <h3 style="font-size:15.5px;font-weight:800;margin-bottom:8px;">Retargeting Katalog</h3>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;font-size:12px;color:#CBD5E1;line-height:1.4;">
+                <li>&bull; <strong>Lazada Sponsored Max:</strong> Fokus kampanye Payday &amp; 4W.</li>
+                <li>&bull; <strong>Meta CPAS:</strong> Retargeting otomatis audiens <em>View Content / ATC 14 hari</em> ke Official Store.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Weekly Optimization Discipline Bar -->
+          <div class="card-dark" style="background:linear-gradient(90deg, #141B20 0%, #162620 100%);border:1px solid rgba(0,168,70,0.4);padding:14px 18px;">
+            <div class="font-mono" style="font-size:10.5px;font-weight:700;color:var(--castrol-green-glow);margin-bottom:8px;">
+              <i class="fa-solid fa-sliders" style="margin-right:6px;"></i>DISIPLIN OPTIMASI MINGGUAN (WEEKLY RITUAL)
+            </div>
+            <div class="grid-3">
+              <div style="font-size:12px;color:#E2E8F0;"><strong style="color:#FFFFFF;">1. Keyword Harvesting:</strong> Pindahkan kata kunci pemenang dari Auto/Broad ke Exact Match dengan bid agresif.</div>
+              <div style="font-size:12px;color:#E2E8F0;"><strong style="color:#F87171;">2. Negative Keyword Pruning:</strong> Potong otomatis kata kunci dengan klik tinggi tapi ACOS melewati batas margin.</div>
+              <div style="font-size:12px;color:#E2E8F0;"><strong style="color:var(--castrol-green-glow);">3. ROAS Guardrail per Tier:</strong> Traffic Driver (min 4x), Profit Driver &amp; Bundling (min 6x–8x).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>CASTROL INDONESIA — 90-DAY DIGITAL &amp; E-COMMERCE PLAN</span>
+          <span>SLIDE 05 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 6 (LIGHT) [BARU]: OPTIMASI KONVERSI MARKETPLACE (CRO & AOV)   -->
+      <!-- =================================================================== -->
+      <section class="slide slide-light" data-title="Optimasi Konversi Marketplace (CRO & AOV)">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>05 &middot; Conversion Rate Optimization</div>
+            <h2 class="slide-title">Optimasi Konversi Marketplace (CRO &amp; AOV Engine)</h2>
+          </div>
+          <div class="header-pill">Target: CR +15–25% &middot; AOV +20%</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2" style="flex:1;align-items:stretch;">
+            <!-- Pillar 1: Thumbnail & CTR -->
+            <div class="card-light" style="border-left:4px solid var(--castrol-green);display:flex;flex-direction:column;justify-content:center;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="font-mono" style="font-size:10.5px;font-weight:700;color:var(--castrol-green);">PILAR 01 &middot; THUMBNAIL &amp; CTR ENGINEERING</span>
+                <i class="fa-solid fa-image" style="color:var(--castrol-green);font-size:16px;"></i>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:800;">Frame Visual Seragam &amp; Trust Badge</h3>
+              <p style="font-size:12.5px;color:var(--slate-700);line-height:1.5;">
+                Standarisasi seluruh foto produk dengan Badge <strong>"100% Original Castrol Protect"</strong>, tipografi kekentalan <strong>SAE/API besar</strong> agar terbaca di layar HP, serta ikon jenis kendaraan (Matic/Sport/Mobil).
+              </p>
+            </div>
+
+            <!-- Pillar 2: Formula Judul SEO & PDP -->
+            <div class="card-light" style="border-left:4px solid #0284C7;display:flex;flex-direction:column;justify-content:center;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="font-mono" style="font-size:10.5px;font-weight:700;color:#0369A1;">PILAR 02 &middot; FORMULA JUDUL SEO &amp; PDP</span>
+                <i class="fa-solid fa-magnifying-glass" style="color:#0284C7;font-size:16px;"></i>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:800;">Vehicle-Based SEO + Tabel Kompatibilitas</h3>
+              <div style="background:#F0F9FF;border:1px solid #BAE6FD;padding:7px 10px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0369A1;font-weight:600;">
+                [Brand] + [Seri] + [SAE/Vol] + [NMAX/PCX/Beat/Avanza/Innova]
+              </div>
+              <p style="font-size:12px;color:var(--slate-700);line-height:1.45;">
+                Dilengkapi infografis <strong>Tabel Kompatibilitas Kendaraan</strong> di slide foto ke-2 agar pembeli awam langsung yakin tanpa bertanya.
+              </p>
+            </div>
+
+            <!-- Pillar 3: Basket-Size Mechanics -->
+            <div class="card-light" style="border-left:4px solid var(--castrol-red);display:flex;flex-direction:column;justify-content:center;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="font-mono" style="font-size:10.5px;font-weight:700;color:var(--castrol-red);">PILAR 03 &middot; BASKET-SIZE MECHANICS</span>
+                <i class="fa-solid fa-cart-plus" style="color:var(--castrol-red);font-size:16px;"></i>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:800;">Smart Bundling, Add-on Deal &amp; Voucher Ladder</h3>
+              <p style="font-size:12.5px;color:var(--slate-700);line-height:1.5;">
+                Kombinasi <strong>Oli Mesin + Oli Gardan</strong> (2W) dan <strong>Oli 4L + Filter Oli</strong> (4W), didukung fitur <em>Add-on Deal</em>, <em>Flexi Combo</em>, serta <strong>Voucher Ladder</strong> (min. belanja berjenjang) untuk mendongkrak AOV +20%.
+              </p>
+            </div>
+
+            <!-- Pillar 4: Speed-to-Decision -->
+            <div class="card-light" style="border-left:4px solid #D97706;display:flex;flex-direction:column;justify-content:center;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="font-mono" style="font-size:10.5px;font-weight:700;color:#B45309;">PILAR 04 &middot; SPEED-TO-DECISION</span>
+                <i class="fa-solid fa-bolt" style="color:#D97706;font-size:16px;"></i>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:800;">Mini Product Finder (&lt;30 Detik) &amp; Review Velocity</h3>
+              <p style="font-size:12.5px;color:var(--slate-700);line-height:1.5;">
+                Auto-reply chat interaktif yang langsung merekomendasikan SKU sesuai tipe mesin (&lt;30 detik), dipadukan dengan program insentif ulasan foto/video untuk mempercepat <strong>Review Velocity</strong> &amp; rating 4.9★.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>CASTROL INDONESIA — 90-DAY DIGITAL &amp; E-COMMERCE PLAN</span>
+          <span>SLIDE 06 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 7 (DARK) [DIPERDALAM]: OPTIMASI LIVE COMMERCE & LIVE HOST     -->
+      <!-- =================================================================== -->
+      <section class="slide slide-dark" data-title="Optimasi Live Commerce & Live Host">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>06 &middot; Live Commerce Optimization</div>
+            <h2 class="slide-title">Blueprint Live Host &amp; Optimasi Live Ads (Shopee &amp; TikTok)</h2>
+          </div>
+          <div class="header-pill">"Tanya Montir Castrol" &middot; 5 Jam/Hari</div>
+        </div>
+
+        <div class="slide-body" style="justify-content:space-between;gap:12px;">
+          <!-- Row 1: 60-Minute Loop Script -->
+          <div class="card-dark" style="padding:14px 16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="font-mono" style="font-size:10.5px;font-weight:700;color:var(--castrol-green-glow);">60-MINUTE LOOP SCRIPT (SHIFT PAGI, SIANG &amp; PRIME TIME MALAM)</span>
+              <span class="font-mono" style="font-size:10.5px;color:#94A3B8;">Rotasi Pinned Product setiap 10 Menit</span>
+            </div>
+            <div class="grid-3">
+              <div style="background:rgba(255,255,255,0.04);padding:11px 13px;border-radius:8px;border-top:3px solid #38BDF8;">
+                <div class="font-mono" style="font-size:10.5px;font-weight:700;color:#38BDF8;">MENIT 00 – 15 &middot; HOOK &amp; TRUST</div>
+                <div style="font-size:13px;font-weight:700;margin:4px 0;">Masalah Mesin &amp; Castrol Protect</div>
+                <div style="font-size:11.5px;color:#CBD5E1;line-height:1.4;">Bahas mesin cepat panas/tarikan berat + demo langsung tes keaslian botol.</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.04);padding:11px 13px;border-radius:8px;border-top:3px solid var(--castrol-green-glow);">
+                <div class="font-mono" style="font-size:10.5px;font-weight:700;color:var(--castrol-green-glow);">MENIT 15 – 40 &middot; KONSULTASI</div>
+                <div style="font-size:13px;font-weight:700;margin:4px 0;">Tanya Tipe Kendaraan + Pin SKU</div>
+                <div style="font-size:11.5px;color:#CBD5E1;line-height:1.4;">Penonton ketik tipe motor/mobil &rarr; Host jawab SAE &amp; pin keranjang kuning.</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.04);padding:11px 13px;border-radius:8px;border-top:3px solid var(--castrol-red);">
+                <div class="font-mono" style="font-size:10.5px;font-weight:700;color:#F87171;">MENIT 40 – 60 &middot; CLOSING</div>
+                <div style="font-size:13px;font-weight:700;margin:4px 0;">Flash Voucher Drop &amp; Bundling</div>
+                <div style="font-size:11.5px;color:#CBD5E1;line-height:1.4;">Dorong urgensi checkout paket bundling sebelum sesi berputar ulang.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Live Ads Technical Trigger + Host Scorecard -->
+          <div class="grid-2" style="flex:1;align-items:stretch;">
+            <div class="card-dark" style="border-left:4px solid #F97316;display:flex;flex-direction:column;justify-content:center;">
+              <div class="font-mono" style="font-size:10.5px;font-weight:700;color:#FB923C;margin-bottom:6px;">
+                <i class="fa-solid fa-fire" style="margin-right:6px;"></i>OPTIMASI TEKNIS LIVE ADS (MOMENTUM SCALING)
+              </div>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:#CBD5E1;line-height:1.45;">
+                <li>&bull; <strong>Trigger Boosting:</strong> Aktifkan <em>LIVE GMV Max / Shopee Live Ads</em> hanya saat rasio klik keranjang &amp; GPM sedang menanjak (bukan membakar budget di sesi sepi).</li>
+                <li>&bull; <strong>Dynamic Pinning:</strong> Rotasi <em>Pinned Product</em> tiap 10 menit mengikuti pertanyaan terbanyak di kolom komentar.</li>
+              </ul>
+            </div>
+
+            <div class="card-dark" style="border-left:4px solid var(--castrol-green-bright);display:flex;flex-direction:column;justify-content:center;">
+              <div class="font-mono" style="font-size:10.5px;font-weight:700;color:var(--castrol-green-glow);margin-bottom:10px;">
+                <i class="fa-solid fa-award" style="margin-right:6px;"></i>SCORECARD &amp; INSENTIF LIVE HOST
+              </div>
+              <div class="grid-3" style="gap:10px;">
+                <div style="background:rgba(255,255,255,0.04);padding:10px;border-radius:8px;text-align:center;">
+                  <div class="font-mono" style="font-size:18px;font-weight:800;color:var(--castrol-green-glow);">&gt; 3,5%</div>
+                  <div style="font-size:10.5px;color:#94A3B8;margin-top:2px;">Live Conv. Rate</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.04);padding:10px;border-radius:8px;text-align:center;">
+                  <div class="font-mono" style="font-size:18px;font-weight:800;color:#38BDF8;">&gt; 2 Mnt</div>
+                  <div style="font-size:10.5px;color:#94A3B8;margin-top:2px;">Avg Watch Time</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.04);padding:10px;border-radius:8px;text-align:center;">
+                  <div class="font-mono" style="font-size:18px;font-weight:800;color:#F87171;">GPM Tier</div>
+                  <div style="font-size:10.5px;color:#94A3B8;margin-top:2px;">Bonus Berjenjang</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>CASTROL INDONESIA — 90-DAY DIGITAL &amp; E-COMMERCE PLAN</span>
+          <span>SLIDE 07 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 8 (LIGHT): SIMULASI ALOKASI BUDGET DETAIL (RP 1,5 MILIAR)     -->
+      <!-- =================================================================== -->
+      <section class="slide slide-light" data-title="Alokasi Budget Detail (Rp 1,5M)">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>07 &middot; Budget Allocation</div>
+            <h2 class="slide-title">Simulasi Alokasi Budget Detail (Rp 1,5 Miliar / 90 Hari)</h2>
+          </div>
+          <div class="header-pill">Provisional Framework</div>
+        </div>
+
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:minmax(0, 0.9fr) minmax(0, 1.35fr);gap:20px;flex:1;align-items:center;">
+            <!-- Left: Chart.js Doughnut Chart -->
+            <div class="card-light" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;">
+              <div style="width:100%;height:300px;position:relative;">
+                <canvas id="budgetChart"></canvas>
+              </div>
+              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;">
+                <div class="font-mono" style="font-size:10px;color:var(--slate-500);font-weight:700;">TOTAL 90 HARI</div>
+                <div class="font-mono" style="font-size:24px;font-weight:800;color:var(--slate-900);">Rp 1,5 M</div>
+              </div>
+            </div>
+
+            <!-- Right: Budget Table -->
+            <div class="card-light" style="height:100%;display:flex;flex-direction:column;justify-content:space-between;">
+              <table class="exec-table">
+                <thead>
+                  <tr>
+                    <th>Pos Anggaran Digital</th>
+                    <th style="text-align:center;">Porsi</th>
+                    <th style="text-align:right;">Nominal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Marketplace Ads</strong><br/><span style="font-size:11px;color:var(--slate-500);">Shopee Ads, TopAds, TikTok GMV Max, Lazada</span></td>
+                    <td class="font-mono" style="text-align:center;font-weight:700;color:var(--castrol-green);">45%</td>
+                    <td class="font-mono" style="text-align:right;font-weight:700;">Rp 675 Jt</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Meta CPAS &amp; Google Search</strong><br/><span style="font-size:11px;color:var(--slate-500);">Retargeting Katalog, Trust Ads &amp; Google Shopping</span></td>
+                    <td class="font-mono" style="text-align:center;font-weight:700;color:var(--castrol-red);">20%</td>
+                    <td class="font-mono" style="text-align:right;font-weight:700;">Rp 300 Jt</td>
+                  </tr>
+                  <tr>
+                    <td><strong>KOL Affiliate &amp; Live Production</strong><br/><span style="font-size:11px;color:var(--slate-500);">50+ Kreator Otomotif, Studio &amp; Host 5 Jam/Hari</span></td>
+                    <td class="font-mono" style="text-align:center;font-weight:700;color:#0284C7;">20%</td>
+                    <td class="font-mono" style="text-align:right;font-weight:700;">Rp 300 Jt</td>
+                  </tr>
+                  <tr>
+                    <td><strong>O2O Promo &amp; CRM Automation</strong><br/><span style="font-size:11px;color:var(--slate-500);">Subsidi E-Voucher Bengkel, WA API &amp; Voucher Repeat</span></td>
+                    <td class="font-mono" style="text-align:center;font-weight:700;color:#D97706;">15%</td>
+                    <td class="font-mono" style="text-align:right;font-weight:700;">Rp 225 Jt</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div style="margin-top:12px;padding:10px 12px;background:#F1F5F9;border-radius:8px;font-size:11.5px;color:var(--slate-700);">
+                <i class="fa-solid fa-circle-info" style="color:var(--castrol-green);margin-right:6px;"></i>
+                <strong>65% diarahkan ke Performance &amp; Marketplace</strong> untuk menjamin efisiensi akuisisi &amp; konversi langsung.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>CASTROL INDONESIA — 90-DAY DIGITAL &amp; E-COMMERCE PLAN</span>
+          <span>SLIDE 08 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 9 (DARK): PROYEKSI GMV & EFISIENSI BLENDED ROAS               -->
+      <!-- =================================================================== -->
+      <section class="slide slide-dark" data-title="Proyeksi GMV & Blended ROAS">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>08 &middot; Financial Projection</div>
+            <h2 class="slide-title">Proyeksi GMV &amp; Efisiensi Blended ROAS (Bulan 1–3)</h2>
+          </div>
+          <div class="header-pill">Total GMV Rp 8,5 M &middot; 5,67x ROAS</div>
+        </div>
+
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:minmax(0, 1.45fr) minmax(0, 0.95fr);gap:18px;flex:1;align-items:stretch;">
+            <!-- Left: Chart.js Combo Chart -->
+            <div class="card-dark" style="display:flex;flex-direction:column;">
+              <div style="font-size:12.5px;font-weight:700;color:#E2E8F0;margin-bottom:8px;">
+                Ad Spend vs. Proyeksi GMV (Rp Miliar) &amp; Tren Blended ROAS (x)
+              </div>
+              <div style="flex:1;position:relative;height:360px;min-height:0;">
+                <canvas id="forecastChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Right: KPI Cards -->
+            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div class="card-dark" style="border-left:4px solid var(--castrol-green-bright);padding:15px 18px;">
+                <div class="font-mono" style="font-size:10.5px;color:var(--castrol-green-glow);font-weight:700;">TOTAL PROYEKSI GMV (90 HARI)</div>
+                <div class="font-mono" style="font-size:30px;font-weight:800;color:#FFFFFF;margin:3px 0;">Rp 8,5 Miliar</div>
+                <div style="font-size:12px;color:var(--slate-400);">Bln 1: 1,8M &rarr; Bln 2: 2,8M &rarr; Bln 3: 3,9M</div>
+              </div>
+
+              <div class="card-dark" style="border-left:4px solid var(--castrol-red);padding:15px 18px;">
+                <div class="font-mono" style="font-size:10.5px;color:#F87171;font-weight:700;">BLENDED ROAS (RATA-RATA 90 HARI)</div>
+                <div class="font-mono" style="font-size:30px;font-weight:800;color:#FFFFFF;margin:3px 0;">5,67x</div>
+                <div style="font-size:12px;color:var(--slate-400);">Efisiensi naik dari 4,5x (Bln 1) ke 6,5x (Bln 3)</div>
+              </div>
+
+              <div class="grid-2" style="gap:12px;">
+                <div class="card-dark" style="border-top:3px solid #38BDF8;padding:13px;">
+                  <div class="font-mono" style="font-size:10px;color:#38BDF8;font-weight:700;">TARGET AOV LIFT</div>
+                  <div class="font-mono" style="font-size:24px;font-weight:800;color:#FFFFFF;margin:3px 0;">+20%</div>
+                  <div style="font-size:11px;color:var(--slate-400);">Smart Bundling</div>
+                </div>
+                <div class="card-dark" style="border-top:3px solid #FBBF24;padding:13px;">
+                  <div class="font-mono" style="font-size:10px;color:#FBBF24;font-weight:700;">LIVE &amp; AFFILIATE</div>
+                  <div class="font-mono" style="font-size:24px;font-weight:800;color:#FFFFFF;margin:3px 0;">25–30%</div>
+                  <div style="font-size:11px;color:var(--slate-400);">Porsi GMV Bln 3</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>CASTROL INDONESIA — 90-DAY DIGITAL &amp; E-COMMERCE PLAN</span>
+          <span>SLIDE 09 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 10 (LIGHT): ARSITEKTUR TEKNIS ADTECH, TRACKING & LOOKER       -->
+      <!-- =================================================================== -->
+      <section class="slide slide-light" data-title="AdTech, Tracking & Looker Studio">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>09 &middot; AdTech &amp; Data Architecture</div>
+            <h2 class="slide-title">Arsitektur Teknis Tracking, CPAS &amp; Looker Studio Dashboard</h2>
+          </div>
+          <div class="header-pill">Single Source of Truth</div>
+        </div>
+
+        <div class="slide-body" style="justify-content:space-between;gap:14px;">
+          <!-- Top: 3-Step Data Pipeline -->
+          <div class="grid-3">
+            <div class="card-light" style="border-top:3px solid #0284C7;">
+              <div class="font-mono" style="font-size:10.5px;font-weight:700;color:#0369A1;margin-bottom:4px;">01 &middot; UTM TAXONOMY</div>
+              <h3 style="font-size:15px;font-weight:800;margin-bottom:6px;">Standardisasi Link Tracking</h3>
+              <p style="font-size:12px;color:var(--slate-700);line-height:1.45;">
+                Format wajib <code>utm_source/medium/campaign/content</code> pada semua link Meta, Google, TikTok, &amp; KOL untuk atribusi akurat.
+              </p>
+            </div>
+            <div class="card-light" style="border-top:3px solid var(--castrol-green);">
+              <div class="font-mono" style="font-size:10.5px;font-weight:700;color:var(--castrol-green);margin-bottom:4px;">02 &middot; PIXEL, CAPI &amp; CPAS</div>
+              <h3 style="font-size:15px;font-weight:800;margin-bottom:6px;">Server-Side Retargeting</h3>
+              <p style="font-size:12px;color:var(--slate-700);line-height:1.45;">
+                Integrasi Meta CAPI &amp; TikTok Events API dengan katalog Shopee/Tokopedia agar penonton video edukasi otomatis diretargeting.
+              </p>
+            </div>
+            <div class="card-light" style="border-top:3px solid var(--castrol-red);">
+              <div class="font-mono" style="font-size:10.5px;font-weight:700;color:var(--castrol-red);margin-bottom:4px;">03 &middot; LOOKER STUDIO</div>
+              <h3 style="font-size:15px;font-weight:800;margin-bottom:6px;">Executive Real-Time View</h3>
+              <p style="font-size:12px;color:var(--slate-700);line-height:1.45;">
+                Penarikan otomatis data Seller Center, Ads Manager, &amp; stok gudang ke satu dasbor manajemen tanpa olah Excel manual.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottom: Mockup Executive Dashboard Component -->
+          <div class="card-light" style="background:var(--slate-900);color:#FFFFFF;border:none;flex:1;display:flex;flex-direction:column;justify-content:center;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <span class="font-mono" style="font-size:11px;font-weight:700;color:var(--castrol-green-glow);"><i class="fa-solid fa-gauge-high" style="margin-right:6px;"></i>MOCKUP KOMPONEN EXECUTIVE DASHBOARD (DAILY MONITOR)</span>
+              <span class="font-mono" style="font-size:10px;color:#94A3B8;">AUTO-SYNC: 08:00 WIB</span>
+            </div>
+            <div class="grid-4">
+              <div style="background:rgba(255,255,255,0.05);padding:12px;border-radius:8px;">
+                <div class="font-mono" style="font-size:10px;color:#94A3B8;">MTD GMV RUN-RATE</div>
+                <div class="font-mono" style="font-size:20px;font-weight:800;color:var(--castrol-green-glow);margin:4px 0;">104,2%</div>
+                <div style="font-size:11px;color:#CBD5E1;">On-track vs Target Bulanan</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.05);padding:12px;border-radius:8px;">
+                <div class="font-mono" style="font-size:10px;color:#94A3B8;">BLENDED ROAS / ACOS</div>
+                <div class="font-mono" style="font-size:20px;font-weight:800;color:#FFFFFF;margin:4px 0;">5,8x / 17%</div>
+                <div style="font-size:11px;color:#CBD5E1;">Dalam batas margin SKU</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.05);padding:12px;border-radius:8px;">
+                <div class="font-mono" style="font-size:10px;color:#94A3B8;">PDP CR &amp; AOV</div>
+                <div class="font-mono" style="font-size:20px;font-weight:800;color:#38BDF8;margin:4px 0;">4,8% / 145K</div>
+                <div style="font-size:11px;color:#CBD5E1;">Efek Bundling + SEO</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.05);padding:12px;border-radius:8px;">
+                <div class="font-mono" style="font-size:10px;color:#94A3B8;">HERO SKU STOCK HEALTH</div>
+                <div class="font-mono" style="font-size:20px;font-weight:800;color:#FBBF24;margin:4px 0;">28 Hari</div>
+                <div style="font-size:11px;color:#CBD5E1;">Alert otomatis jika &lt;14 hari</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>CASTROL INDONESIA — 90-DAY DIGITAL &amp; E-COMMERCE PLAN</span>
+          <span>SLIDE 10 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 11 (DARK): EKOSISTEM AFFILIATE OTOMOTIF & TRUST-FIRST         -->
+      <!-- =================================================================== -->
+      <section class="slide slide-dark" data-title="Affiliate Otomotif & Trust-First">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>10 &middot; Creator &amp; Trust Engine</div>
+            <h2 class="slide-title">Ekosistem Affiliate Otomotif &amp; Kampanye Trust-First</h2>
+          </div>
+          <div class="header-pill">50+ Automotive Creators</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2" style="flex:1;align-items:stretch;">
+            <!-- Left: Piramida KOL -->
+            <div class="card-dark" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div class="font-mono" style="font-size:11px;font-weight:700;color:var(--castrol-green-glow);margin-bottom:10px;">
+                <i class="fa-solid fa-users" style="margin-right:6px;"></i>PIRAMIDA KOL &amp; AFFILIATE OTOMOTIF
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center;">
+                <div style="background:rgba(218,41,28,0.16);border:1px solid rgba(218,41,28,0.4);padding:12px 14px;border-radius:8px;">
+                  <div class="font-mono" style="font-size:10.5px;font-weight:700;color:#F87171;">TIER 1 &middot; MEGA / HERO OTOMOTIF (AWARENESS)</div>
+                  <div style="font-size:12.5px;color:#F8FAFC;margin-top:3px;">Reviewer otomotif nasional &amp; aset MotoGP untuk membangun otoritas brand &amp; kepercayaan massal.</div>
+                </div>
+                <div style="background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);padding:12px 14px;border-radius:8px;">
+                  <div class="font-mono" style="font-size:10.5px;font-weight:700;color:#38BDF8;">TIER 2 &middot; MID-TIER REVIEWER &amp; KOMUNITAS SUNMORI</div>
+                  <div style="font-size:12.5px;color:#F8FAFC;margin-top:3px;">Uji coba nyata (<em>real-world test</em>) tarikan mesin &amp; ketahanan panas di jalanan Indonesia.</div>
+                </div>
+                <div style="background:rgba(0,168,70,0.16);border:1px solid rgba(0,168,70,0.4);padding:12px 14px;border-radius:8px;">
+                  <div class="font-mono" style="font-size:10.5px;font-weight:700;color:var(--castrol-green-glow);">TIER 3 &middot; MICRO MEKANIK &amp; OJOL (AFFILIATE ENGINE)</div>
+                  <div style="font-size:12.5px;color:#F8FAFC;margin-top:3px;">50+ montir lokal &amp; driver ojol dengan <strong>komisi berjenjang</strong>—paling dipercaya audiens untuk langsung <em>checkout</em>.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Funnel Anti-Oli Palsu -->
+            <div class="card-dark" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div class="font-mono" style="font-size:11px;font-weight:700;color:#F87171;margin-bottom:10px;">
+                <i class="fa-solid fa-shield-halved" style="margin-right:6px;"></i>FUNNEL EDUKASI ANTI-OLI PALSU (CASTROL PROTECT)
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center;">
+                <div style="background:rgba(255,255,255,0.04);padding:11px 14px;border-radius:8px;font-size:12.5px;">
+                  <strong>1. Hook Video Pendek (Reels/TikTok/Shorts)</strong><br/>
+                  <span style="color:#94A3B8;font-size:11.5px;">"Jangan sampai mesin jebol karena oli murah! Begini cara bedakan Castrol asli."</span>
+                </div>
+                <div style="text-align:center;color:var(--castrol-green-glow);font-size:12px;"><i class="fa-solid fa-arrow-down"></i></div>
+                <div style="background:rgba(255,255,255,0.04);padding:11px 14px;border-radius:8px;font-size:12.5px;">
+                  <strong>2. Demo Verifikasi Castrol Protect</strong><br/>
+                  <span style="color:#94A3B8;font-size:11.5px;">Tunjukkan segel laser, QR kode resmi, &amp; jaminan 100% Original Official Store.</span>
+                </div>
+                <div style="text-align:center;color:var(--castrol-green-glow);font-size:12px;"><i class="fa-solid fa-arrow-down"></i></div>
+                <div style="background:rgba(0,168,70,0.16);border:1px solid rgba(0,168,70,0.4);padding:11px 14px;border-radius:8px;font-size:12.5px;">
+                  <strong style="color:var(--castrol-green-glow);">3. Direct CTA ke Keranjang Kuning / CPAS</strong><br/>
+                  <span style="color:#DCFCE7;font-size:11.5px;">"Beli Aman di Castrol Official Store — Klik Sekarang!"</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>CASTROL INDONESIA — 90-DAY DIGITAL &amp; E-COMMERCE PLAN</span>
+          <span>SLIDE 11 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 12 (LIGHT): INTEGRASI O2O & MESIN RETENSI OTOMATIS (CRM)      -->
+      <!-- =================================================================== -->
+      <section class="slide slide-light" data-title="Integrasi O2O & Mesin Retensi CRM">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>11 &middot; O2O &amp; Retention Engine</div>
+            <h2 class="slide-title">Integrasi O2O (Bengkel Rekanan) &amp; Mesin Retensi CRM</h2>
+          </div>
+          <div class="header-pill">Jabodetabek &middot; Bandung &middot; Surabaya</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2" style="flex:1;align-items:stretch;">
+            <!-- Left: O2O E-Voucher Workflow -->
+            <div class="card-light" style="border-top:4px solid var(--castrol-green);display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="font-mono" style="font-size:11px;font-weight:700;color:var(--castrol-green);margin-bottom:10px;">
+                  <i class="fa-solid fa-store" style="margin-right:6px;"></i>PILOT O2O: BELI ONLINE, GANTI DI BENGKEL
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="background:#F8FAFC;border:1px solid var(--light-border);padding:10px 12px;border-radius:8px;font-size:12.5px;">
+                    <strong>1. Beli E-Voucher Oli + Jasa</strong> di Shopee/Tokopedia Official Store.
+                  </div>
+                  <div style="background:#F8FAFC;border:1px solid var(--light-border);padding:10px 12px;border-radius:8px;font-size:12.5px;">
+                    <strong>2. Pilih Lokasi Terdekat</strong> (20–30 bengkel pilot <em>Castrol Auto Service / Bike Point</em> di Jabodetabek, Bandung, Surabaya).
+                  </div>
+                  <div style="background:#F0FDF4;border:1px solid #BBF7D0;padding:10px 12px;border-radius:8px;font-size:12.5px;">
+                    <strong>3. Redeem QR &amp; Value-Add:</strong> Pasang gratis + bonus <em>Free Towing (Castrol Care Siaga)</em> untuk paket 4W tertentu.
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--slate-500);margin-top:10px;">
+                Mengubah e-commerce dari pesaing bengkel menjadi <strong>mesin pengirim pelanggan</strong> bagi jaringan offline Castrol.
+              </div>
+            </div>
+
+            <!-- Right: CRM Retention Automation -->
+            <div class="card-light" style="border-top:4px solid var(--castrol-red);display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="font-mono" style="font-size:11px;font-weight:700;color:var(--castrol-red);margin-bottom:10px;">
+                  <i class="fa-brands fa-whatsapp" style="margin-right:6px;"></i>OTOMASI RETENSI (WA BUSINESS API &amp; BROADCAST)
+                </div>
+                <p style="font-size:12.5px;color:var(--slate-700);line-height:1.5;margin-bottom:12px;">
+                  Oli memiliki siklus pembelian ulang yang sangat terprediksi. Sistem CRM mengirimkan pengingat otomatis + voucher eksklusif tepat sebelum jadwal servis:
+                </p>
+                <div class="grid-2" style="gap:12px;">
+                  <div style="background:#FEF2F2;border:1px solid #FECACA;padding:12px;border-radius:8px;text-align:center;">
+                    <div class="font-mono" style="font-size:22px;font-weight:800;color:var(--castrol-red);">Hari ke-60</div>
+                    <div style="font-size:12px;font-weight:700;color:var(--slate-900);margin-top:3px;">Segmen Motor (2W)</div>
+                    <div style="font-size:11px;color:var(--slate-500);margin-top:2px;">Reminder + Voucher Bundling</div>
+                  </div>
+                  <div style="background:#F0FDF4;border:1px solid #BBF7D0;padding:12px;border-radius:8px;text-align:center;">
+                    <div class="font-mono" style="font-size:22px;font-weight:800;color:var(--castrol-green);">Hari ke-150</div>
+                    <div style="font-size:12px;font-weight:700;color:var(--slate-900);margin-top:3px;">Segmen Mobil (4W)</div>
+                    <div style="font-size:11px;color:var(--slate-500);margin-top:2px;">Reminder + E-Voucher CAS</div>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top:12px;padding:10px 12px;background:var(--slate-900);color:#FFFFFF;border-radius:8px;font-size:12px;">
+                <strong>Dampak Bisnis:</strong> Mengunci <em>Customer Lifetime Value (CLV)</em> dengan biaya akuisisi ulang mendekati Rp 0.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>CASTROL INDONESIA — 90-DAY DIGITAL &amp; E-COMMERCE PLAN</span>
+          <span>SLIDE 12 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 13 (DARK): TREN DIGITAL MARKETING 2027 UNTUK CASTROL          -->
+      <!-- =================================================================== -->
+      <section class="slide slide-dark" data-title="Tren Digital Marketing 2027">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>12 &middot; Future-Proofing 2027</div>
+            <h2 class="slide-title">4 Tren Digital Marketing 2027 untuk Castrol Indonesia</h2>
+          </div>
+          <div class="header-pill">AI, GEO &amp; Hybrid/EV Ready</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2" style="flex:1;align-items:stretch;">
+            <!-- Trend 1 -->
+            <div class="card-dark" style="border-left:4px solid var(--castrol-green-bright);display:flex;flex-direction:column;justify-content:center;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="font-mono" style="font-size:10.5px;font-weight:700;color:var(--castrol-green-glow);">PILAR 01 &middot; PREDICTIVE COMMERCE</span>
+                <i class="fa-solid fa-microchip" style="color:var(--castrol-green-glow);font-size:16px;"></i>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:800;">AI-Driven Predictive Commerce</h3>
+              <p style="font-size:12.5px;color:#CBD5E1;line-height:1.5;">
+                Otomasi penuh <strong>TikTok GMV Max</strong> &amp; <strong>Meta Advantage+</strong> yang ditopang suplai kreatif dinamis berbasis AI setiap minggu sesuai margin SKU.
+              </p>
+            </div>
+
+            <!-- Trend 2 -->
+            <div class="card-dark" style="border-left:4px solid #38BDF8;display:flex;flex-direction:column;justify-content:center;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="font-mono" style="font-size:10.5px;font-weight:700;color:#38BDF8;">PILAR 02 &middot; SEARCH EVERYWHERE</span>
+                <i class="fa-solid fa-magnifying-glass-chart" style="color:#38BDF8;font-size:16px;"></i>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:800;">Search Everywhere Optimization (GEO &amp; Social)</h3>
+              <p style="font-size:12.5px;color:#CBD5E1;line-height:1.5;">
+                Optimasi konten video untuk <strong>TikTok Search</strong> dan struktur data web agar Castrol menjadi jawaban utama pada <strong>AI Answer Engine (GEO)</strong> saat ditanya rekomendasi oli.
+              </p>
+            </div>
+
+            <!-- Trend 3 -->
+            <div class="card-dark" style="border-left:4px solid #FBBF24;display:flex;flex-direction:column;justify-content:center;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="font-mono" style="font-size:10.5px;font-weight:700;color:#FBBF24;">PILAR 03 &middot; OWNED DATA</span>
+                <i class="fa-solid fa-database" style="color:#FBBF24;font-size:16px;"></i>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:800;">First-Party &amp; Zero-Party Data</h3>
+              <p style="font-size:12.5px;color:#CBD5E1;line-height:1.5;">
+                Membangun database kendaraan pelanggan (tipe, tahun, kilometer) melalui <em>Product Finder</em> &amp; scan QR <strong>Castrol Protect</strong> untuk personalisasi promo tanpa bergantung pada <em>cookies</em>.
+              </p>
+            </div>
+
+            <!-- Trend 4 -->
+            <div class="card-dark" style="border-left:4px solid var(--castrol-red);display:flex;flex-direction:column;justify-content:center;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="font-mono" style="font-size:10.5px;font-weight:700;color:#F87171;">PILAR 04 &middot; FUTURE MOBILITY</span>
+                <i class="fa-solid fa-charging-station" style="color:#F87171;font-size:16px;"></i>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:800;">Dominasi Segmen Hybrid &amp; EV</h3>
+              <p style="font-size:12.5px;color:#CBD5E1;line-height:1.5;">
+                Menguasai kata kunci digital &amp; edukasi perawatan untuk lini <strong>Castrol MAGNATEC HYSPEC</strong> (Hybrid) dan <strong>Castrol ON</strong> (EV Fluids) seiring lonjakan pasar EV Indonesia.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>CASTROL INDONESIA — 90-DAY DIGITAL &amp; E-COMMERCE PLAN</span>
+          <span>SLIDE 13 / 14</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SLIDE 14 (LIGHT): PRIORITAS HARI 1-14 & MATRIKS GOVERNANCE          -->
+      <!-- =================================================================== -->
+      <section class="slide slide-light" data-title="Prioritas Hari 1-14 & Governance">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>13 &middot; Day 1 Readiness</div>
+            <h2 class="slide-title">Prioritas Eksekusi Hari 1–14 &amp; Matriks Governance</h2>
+          </div>
+          <div class="header-pill" id="checklist-progress">0 / 6 Selesai</div>
+        </div>
+
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr);gap:18px;flex:1;align-items:stretch;">
+            <!-- Left: Interactive Checklist -->
+            <div style="display:flex;flex-direction:column;gap:8px;justify-content:space-between;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="font-size:14.5px;font-weight:800;color:var(--slate-900);">
+                  <i class="fa-solid fa-list-check" style="color:var(--castrol-green);margin-right:7px;"></i>6 Aksi Nyata Minggu 1–2 (Klik untuk Ceklis)
+                </h3>
+              </div>
+
+              <div class="check-row" onclick="toggleCheck(this)">
+                <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                <div class="check-text" style="font-size:12px;line-height:1.35;"><strong>M1:</strong> Audit akses &amp; data historis 12 bulan (Shopee, Tokopedia, TikTok, Meta, Google).</div>
+              </div>
+              <div class="check-row" onclick="toggleCheck(this)">
+                <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                <div class="check-text" style="font-size:12px;line-height:1.35;"><strong>M1:</strong> Pemetaan margin per SKU &amp; audit <em>pricing hygiene</em> reseller tidak resmi.</div>
+              </div>
+              <div class="check-row" onclick="toggleCheck(this)">
+                <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                <div class="check-text" style="font-size:12px;line-height:1.35;"><strong>M1:</strong> Sinkronisasi stok Hero SKU bersama <em>Supply Chain</em> untuk Payday &amp; Tanggal Kembar.</div>
+              </div>
+              <div class="check-row" onclick="toggleCheck(this)">
+                <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                <div class="check-text" style="font-size:12px;line-height:1.35;"><strong>M2:</strong> Kalibrasi ulang SLA Enabler/Agensi, struktur iklan, &amp; ROAS Guardrail.</div>
+              </div>
+              <div class="check-row" onclick="toggleCheck(this)">
+                <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                <div class="check-text" style="font-size:12px;line-height:1.35;"><strong>M2:</strong> Rombak 20 PDP prioritas pertama (SEO + Badge) &amp; aktifkan <em>Mini Product Finder</em>.</div>
+              </div>
+              <div class="check-row" onclick="toggleCheck(this)">
+                <div class="check-box"><i class="fa-solid fa-check"></i></div>
+                <div class="check-text" style="font-size:12px;line-height:1.35;"><strong>M2:</strong> Seleksi 20–30 bengkel CAS/Bike Point terbaik untuk pilot O2O Bulan 3.</div>
+              </div>
+            </div>
+
+            <!-- Right: Governance Matrix -->
+            <div class="card-light" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <h3 style="font-size:14.5px;font-weight:800;color:var(--slate-900);margin-bottom:10px;">
+                  <i class="fa-solid fa-sitemap" style="color:var(--castrol-red);margin-right:7px;"></i>Matriks Governance &amp; Koordinasi Lintas Divisi
+                </h3>
+                <table class="exec-table" style="font-size:11.5px;">
+                  <thead>
+                    <tr>
+                      <th>Divisi / Mitra</th>
+                      <th>Ritme</th>
+                      <th>Fokus Koordinasi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Sales &amp; Distributor</strong></td>
+                      <td class="font-mono" style="font-size:10.5px;color:var(--castrol-green);">Bulanan</td>
+                      <td>Harmonisasi harga &amp; proteksi kanal offline.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Trade Marketing</strong></td>
+                      <td class="font-mono" style="font-size:10.5px;color:var(--castrol-green);">2 Mingguan</td>
+                      <td>Kesiapan bengkel CAS/Bike Point &amp; O2O.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Supply Chain</strong></td>
+                      <td class="font-mono" style="font-size:10.5px;color:#0284C7;">Mingguan</td>
+                      <td>Demand forecasting &amp; anti-OOS Hero SKU.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Agency / Enabler</strong></td>
+                      <td class="font-mono" style="font-size:10.5px;color:var(--castrol-red);">Mingguan</td>
+                      <td>ROAS, Keyword Pruning, GPM Live, &amp; CRO.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div style="margin-top:12px;background:var(--slate-900);color:#FFFFFF;padding:12px 14px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:12px;font-weight:700;"><i class="fa-solid fa-comments" style="color:var(--castrol-green-glow);margin-right:8px;"></i>Area mana yang paling mendesak bagi Castrol saat ini?</span>
+                <span class="font-mono" style="font-size:10.5px;color:var(--castrol-green-glow);white-space:nowrap;">DISKUSI PANEL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>CASTROL INDONESIA — 90-DAY DIGITAL &amp; E-COMMERCE PLAN</span>
+          <span>SLIDE 14 / 14</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Dock with Interactive Progress Bar -->
+  <div id="nav-dock">
+    <button class="nav-btn" id="btn-prev" title="Slide Sebelumnya (Panah Kiri)"><i class="fa-solid fa-chevron-left"></i></button>
+    <div id="nav-counter">01 / 14</div>
+    <button class="nav-btn" id="btn-next" title="Slide Berikutnya (Panah Kanan)"><i class="fa-solid fa-chevron-right"></i></button>
+
+    <div id="progress-track" title="Klik untuk lompat ke slide">
+      <div id="progress-fill"></div>
+    </div>
+
+    <button class="nav-btn" id="btn-overview" title="Daftar Semua 14 Slide (Overview)"><i class="fa-solid fa-table-cells-large"></i></button>
+    <button class="nav-btn" id="btn-fullscreen" title="Layar Penuh (Fullscreen)"><i class="fa-solid fa-expand"></i></button>
+  </div>
+
+  <!-- Overview Grid Modal -->
+  <div id="overview-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div class="font-mono" style="font-size:11px;color:var(--castrol-green-glow);letter-spacing:0.12em;">SLIDE OVERVIEW (14 SLIDES)</div>
+        <h2 style="font-size:22px;font-weight:800;color:#FFFFFF;">Castrol Indonesia — 90-Day Digital &amp; E-Commerce Plan</h2>
+      </div>
+      <button class="nav-btn" id="btn-close-overview" style="width:38px;height:38px;font-size:15px;"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script>
+    // Interactive Checklist for Slide 14
+    function toggleCheck(el) {
+      el.classList.toggle('checked');
+      const total = document.querySelectorAll('.check-row').length;
+      const done = document.querySelectorAll('.check-row.checked').length;
+      const badge = document.getElementById('checklist-progress');
+      if (badge) badge.textContent = `${done} / ${total} Selesai`;
+    }
+
+    (function () {
+      const stage = document.getElementById('stage');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnOverview = document.getElementById('btn-overview');
+      const btnCloseOverview = document.getElementById('btn-close-overview');
+      const btnFullscreen = document.getElementById('btn-fullscreen');
+      const navCounter = document.getElementById('nav-counter');
+      const progressTrack = document.getElementById('progress-track');
+      const progressFill = document.getElementById('progress-fill');
+      const overviewModal = document.getElementById('overview-modal');
+      const overviewGrid = document.getElementById('overview-grid');
+
+      let budgetChartInstance = null;
+      let forecastChartInstance = null;
+
+      // Exact Anti-Clipping Auto-Scale Function
+      function resizeStage() {
+        const vw = window.innerWidth - 40;
+        const vh = window.innerHeight - 96;
+        const scale = Math.min(vw / 1280, vh / 720);
+        stage.style.transform = `scale(${Math.max(0.2, scale)})`;
+      }
+
+      // Build Overview Grid
+      function buildOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const card = document.createElement('div');
+          card.className = 'overview-card';
+          card.innerHTML = `
+            <div class="font-mono" style="font-size:10.5px;color:var(--castrol-green-glow);font-weight:700;margin-bottom:5px;">SLIDE ${String(idx + 1).padStart(2, '0')}</div>
+            <div style="font-size:13px;font-weight:700;color:#F8FAFC;line-height:1.35;">${slide.dataset.title || 'Slide'}</div>
+          `;
+          card.addEventListener('click', () => {
+            goToSlide(idx);
+            overviewModal.classList.remove('open');
+          });
+          overviewGrid.appendChild(card);
+        });
+      }
+
+      // Go To Slide
+      function goToSlide(idx) {
+        if (idx < 0 || idx >= totalSlides) return;
+        slides.forEach((s, i) => {
+          s.classList.remove('active', 'exit-left');
+          if (i < idx) s.classList.add('exit-left');
+        });
+        currentIndex = idx;
+        slides[currentIndex].classList.add('active');
+
+        navCounter.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+        progressFill.style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+        btnPrev.disabled = currentIndex === 0;
+        btnNext.disabled = currentIndex === totalSlides - 1;
+
+        const cards = overviewGrid.querySelectorAll('.overview-card');
+        cards.forEach((c, i) => c.classList.toggle('active-card', i === currentIndex));
+
+        if (currentIndex === 7) initBudgetChart();
+        if (currentIndex === 8) initForecastChart();
+      }
+
+      // Slide 8: Chart.js Doughnut Chart
+      function initBudgetChart() {
+        const ctx = document.getElementById('budgetChart');
+        if (!ctx || typeof Chart === 'undefined') return;
+        if (budgetChartInstance) {
+          budgetChartInstance.resize();
+          return;
+        }
+        budgetChartInstance = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: [
+              'Marketplace Ads (45%)',
+              'Meta CPAS & Google Search (20%)',
+              'KOL Affiliate & Live Production (20%)',
+              'O2O Promo & CRM (15%)'
+            ],
+            datasets: [{
+              data: [675, 300, 300, 225],
+              backgroundColor: ['#007A33', '#DA291C', '#0284C7', '#D97706'],
+              borderWidth: 3,
+              borderColor: '#FFFFFF',
+              hoverOffset: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '64%',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (c) => ` ${c.label}: Rp ${c.parsed} Jt`
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // Slide 9: Chart.js Combo Bar & Line Chart
+      function initForecastChart() {
+        const ctx = document.getElementById('forecastChart');
+        if (!ctx || typeof Chart === 'undefined') return;
+        if (forecastChartInstance) {
+          forecastChartInstance.resize();
+          return;
+        }
+        forecastChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['Bulan 1 (Stabilize)', 'Bulan 2 (Accelerate)', 'Bulan 3 (O2O & Scale)'],
+            datasets: [
+              {
+                type: 'bar',
+                label: 'Ad Spend (Rp Miliar)',
+                data: [0.4, 0.5, 0.6],
+                backgroundColor: 'rgba(148, 163, 184, 0.45)',
+                borderColor: '#94A3B8',
+                borderWidth: 1,
+                borderRadius: 6,
+                yAxisID: 'y'
+              },
+              {
+                type: 'bar',
+                label: 'Proyeksi GMV (Rp Miliar)',
+                data: [1.8, 2.8, 3.9],
+                backgroundColor: '#007A33',
+                borderColor: '#4ADE80',
+                borderWidth: 1,
+                borderRadius: 6,
+                yAxisID: 'y'
+              },
+              {
+                type: 'line',
+                label: 'Blended ROAS (x)',
+                data: [4.5, 5.6, 6.5],
+                borderColor: '#DA291C',
+                backgroundColor: '#DA291C',
+                borderWidth: 3,
+                pointRadius: 5,
+                pointBackgroundColor: '#FFFFFF',
+                pointBorderColor: '#DA291C',
+                pointBorderWidth: 3,
+                tension: 0.3,
+                yAxisID: 'y1'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                labels: { color: '#CBD5E1', font: { family: 'Plus Jakarta Sans', size: 11 } }
+              }
+            },
+            scales: {
+              x: {
+                ticks: { color: '#CBD5E1', font: { size: 11 } },
+                grid: { color: 'rgba(255,255,255,0.06)' }
+              },
+              y: {
+                type: 'linear',
+                position: 'left',
+                title: { display: true, text: 'Nilai (Rp Miliar)', color: '#94A3B8', font: { size: 11 } },
+                ticks: { color: '#94A3B8' },
+                grid: { color: 'rgba(255,255,255,0.06)' }
+              },
+              y1: {
+                type: 'linear',
+                position: 'right',
+                min: 0,
+                max: 8,
+                title: { display: true, text: 'ROAS (x)', color: '#F87171', font: { size: 11 } },
+                ticks: { color: '#F87171' },
+                grid: { drawOnChartArea: false }
+              }
+            }
+          }
+        });
+      }
+
+      // Clickable Progress Bar
+      progressTrack.addEventListener('click', (e) => {
+        const rect = progressTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const targetIdx = Math.min(totalSlides - 1, Math.floor(ratio * totalSlides));
+        goToSlide(targetIdx);
+      });
+
+      // Navigation Events
+      btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
+      btnNext.addEventListener('click', () => goToSlide(currentIndex + 1));
+      btnOverview.addEventListener('click', () => overviewModal.classList.add('open'));
+      btnCloseOverview.addEventListener('click', () => overviewModal.classList.remove('open'));
+
+      btnFullscreen.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (overviewModal.classList.contains('open')) {
+          if (e.key === 'Escape') overviewModal.classList.remove('open');
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          goToSlide(currentIndex + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goToSlide(currentIndex - 1);
+        }
+      });
+
+      window.addEventListener('resize', resizeStage);
+      document.addEventListener('fullscreenchange', resizeStage);
+
+      window.onload = function () {
+        resizeStage();
+        buildOverview();
+        goToSlide(0);
+      };
+    })();
+  </script>
+</body>
+</html>
